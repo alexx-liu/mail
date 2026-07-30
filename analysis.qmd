@@ -1,0 +1,13 @@
+---
+title: "Mail"
+author: "Claude"
+format: html
+---
+
+## Overview
+
+This document provides an analysis of mail data.
+
+## Summary
+
+No data has been loaded yet. Add data and analysis code below.
