@@ -1,13 +1,35 @@
 ---
 title: "Mail"
-author: "Claude"
+author: "Alex Liu"
 format: html
+execute:
+  echo: false
 ---
 
-## Overview
+```{r}
+#| message: false
+library(tidyverse)
+library(primer.data)
+```
 
-This document provides an analysis of mail data.
+```{r}
+#| cache: true
+x <- mail |>
+  select(treatment, applied_mail, party, age, sex) |>
+  drop_na() |>
+  mutate(applied_mail = as.factor(applied_mail),
+         treatment = fct_relevel(treatment, "No Postcard"))
+```
 
-## Summary
+Mail-ballot voting has become an increasingly important channel for voter participation in American elections. Using data from a randomized postcard experiment recorded in the `mail` dataset, we examine whether receiving a postcard — either emphasizing personal benefits or neighborhood norms — increases the probability that a voter applies for a mail ballot.
 
-No data has been loaded yet. Add data and analysis code below.
+```{r}
+ x |>
+    group_by(treatment, party) |>
+    summarize(rate = mean(applied_mail == "Yes"), .groups = "drop") |>
+    ggplot(aes(x = treatment, y = rate)) +
+      geom_col() +
+      facet_wrap(~ party) +
+      scale_y_continuous(labels = scales::percent) +
+      labs(x = "Treatment", y = "Applied for Mail Ballot")
+```
